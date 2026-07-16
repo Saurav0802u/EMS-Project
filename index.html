@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Employee Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+<div class="logo">
+<i class="fa-solid fa-users"></i>
+<h2>EMS</h2>
+</div>
+
+<ul class="menu">
+<li class="active"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></li>
+<li><i class="fa-solid fa-user-group"></i><span>Employees</span></li>
+<li><i class="fa-solid fa-building"></i><span>Departments</span></li>
+<li><i class="fa-solid fa-chart-column"></i><span>Reports</span></li>
+<li><i class="fa-solid fa-gear"></i><span>Settings</span></li>
+</ul>
+</aside>
+
+<main class="main">
+
+<header>
+<div class="title">
+<h1>Employee Management System</h1>
+<p>Manage your employees easily.</p>
+</div>
+
+<div class="header-right">
+<button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+</div>
+</header>
+
+<section class="cards">
+
+<div class="card">
+<h3>Total Employees</h3>
+<h2 id="totalEmployee">0</h2>
+</div>
+
+<div class="card">
+<h3>Departments</h3>
+<h2 id="totalDepartment">0</h2>
+</div>
+
+
+<div class="card">
+<h3>Average Salary</h3>
+<h2 id="avgSalary">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Highest Salary</h3>
+<h2 id="highSalary">₹0</h2>
+</div>
+
+</section>
+<section class="stats">
+    
+
+
+<div class="stat-card">
+<h4>Developers</h4>
+<h2 id="developerCount">0</h2>
+<p>Total Developers</p>
+</div>
+<div class="stat-card">
+<h4>HR Team</h4>
+<h2 id="hrCount">0</h2>
+<p>Total HR</p>
+</div>
+
+<div class="stat-card">
+<h4>Designers</h4>
+<h2 id="designerCount">0</h2>
+<p>Total Designers</p>
+</div>
+
+<div class="stat-card">
+<h4>Marketing</h4>
+<h2 id="marketingCount">0</h2>
+<p>Total Marketing</p>
+</div>
+
+</section>
+<section class="employee-section">
+
+<div class="top-bar">
+
+<input type="text" id="search" placeholder="Search Employee">
+
+<select id="departmentFilter">
+<option value="All">All Departments</option>
+<option value="HR">HR</option>
+<option value="Developer">Developer</option>
+<option value="Designer">Designer</option>
+<option value="Marketing">Marketing</option>
+</select>
+
+<select id="sortEmployee">
+<option value="default">Sort By</option>
+<option value="az">Name (A-Z)</option>
+<option value="salaryLow">Salary Low-High</option>
+<option value="salaryHigh">Salary High-Low</option>
+</select>
+
+<button id="exportCSV">
+<i class="fa-solid fa-download"></i>
+Export CSV
+</button>
+
+<button id="addEmployee">
+<i class="fa-solid fa-plus"></i>
+Add Employee
+</button>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody id="employeeTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+<section class="chart-box">
+<h2>Employee Analytics</h2>
+<canvas id="employeeChart"></canvas>
+</section>
+
+<div class="pagination">
+<button class="active">1</button>
+<button>2</button>
+<button>3</button>
+<button>
+<i class="fa-solid fa-angle-right"></i>
+</button>
+</div>
+</main>
+
+</div>
+<!-- Add/Edit Employee Modal -->
+<div class="modal" id="employeeModal">
+<div class="modal-content">
+<h2 id="modalTitle">Add Employee</h2>
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" id="empName" placeholder="Enter Name">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="empEmail" placeholder="Enter Email">
+</div>
+
+<div class="form-group">
+<label>Department</label>
+<select id="empDepartment">
+<option value="">Select Department</option>
+<option>HR</option>
+<option>Developer</option>
+<option>Designer</option>
+<option>Marketing</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Salary</label>
+<input type="number" id="empSalary" placeholder="Enter Salary">
+</div>
+
+<div class="form-actions">
+<button class="cancel-btn" id="closeModal">Cancel</button>
+<button class="save-btn" id="saveEmployee">Save Employee</button>
+</div>
+
+</div>
+</div>
+
+<!-- Delete Modal -->
+<div class="confirm-box" id="deleteModal">
+<div class="confirm-content">
+<i class="fa-solid fa-triangle-exclamation"></i>
+<h2>Delete Employee?</h2>
+<p>Are you sure you want to delete this employee?</p>
+<div class="confirm-btns">
+<button class="cancel-btn" id="cancelDelete">Cancel</button>
+<button class="save-btn" id="confirmDelete">Delete</button>
+</div>
+</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+<i class="fa-solid fa-circle-check"></i>
+<span id="toastText">Success</span>
+</div>
+
+<!-- Loader -->
+<div class="loader hidden" id="loader">
+<div class="spinner"></div>
+</div>
+
+<footer>
+<p>© 2026 Employee Management System | Developed by Saurav Sharma</p>
+</footer>
+<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+<script src="js/app.js"></script>
+</body>
+</html>
